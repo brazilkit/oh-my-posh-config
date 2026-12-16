@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "palette": {
+    "bg": "#282C34",
+    "light": "#E6E8EB",
+    "ink": "#1E222A",
+    "blue": "#61AFEF",
+    "green": "#98C379"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "background": "p:light",
+          "foreground": "p:ink",
+          "template": " {{ .Icon }} ",
+          "options": {
+            "style": "diamond"
+          }
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "background": "p:green",
+          "foreground": "p:ink",
+          "options": {
+            "branch_icon": " "
+          },
+          "template": " {{ .HEAD }}{{ if .Behind }} ↓{{ .Behind }}{{ end }}{{ if .Ahead }} ↑{{ .Ahead }}{{ end }} "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "background": "p:blue",
+          "foreground": "#FFFFFF",
+          "template": "  {{ .Path }} ",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 2,
+            "home_icon": "~"
+          },
+          "trailing_diamond": ""
+        }
+      ]
+    },
+    {
+      "type": "rprompt",
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:green",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#E06C75{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "template": "{{ if gt .Code 0 }}✘{{ else }}✔{{ end }} "
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "leading_diamond": "",
+          "background": "p:light",
+          "foreground": "p:ink",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "template": " at {{ .CurrentDate | date .Format }}  "
+        }
+      ]
+    }
+  ]
+}
